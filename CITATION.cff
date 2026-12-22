@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using its results or formal proofs."
+type: software
+repository-code: "https://github.com/king-tero/fourteen-directions-girth-five"
+title: "Fourteen directions for graphs of girth at least five"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Fourteen directions for graphs of girth at least five"
+  year: 2026
+  month: 12

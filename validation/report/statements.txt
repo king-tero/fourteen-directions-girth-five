@@ -1,0 +1,260 @@
+def GirFive.gcap : ℕ → ℕ → ℕ :=
+fun (l u : ℕ) => min l u * (2 * u + 1 - min l u)
+def GirFive.cap : ℕ → ℕ → ℕ → ℕ :=
+fun (p d j : ℕ) =>
+  have l := p / 2 - j;
+  have h := p - 1 - d;
+  have loss₁ := (2 * l - d) ^ 2 / 4;
+  have loss₂ := (GirFive.gcap l (h - j) + GirFive.gcap l j) / 2 - h * (2 * j);
+  have b := l ^ 2 - max loss₁ loss₂;
+  if d ≤ l + 1 then min b (d * (d - 1) / 2) else b
+def GirFive.Within : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun (p Q d E : ℕ) =>
+  6018307841 * 8 * ((p - 1) * Q * (Q - d) + (Q - 1) * E) ^ 2 ≤ 6032412800 * (p - 1) ^ 2 * Q * (2 * Q - d) ^ 3
+structure GirFive.Full {p : ℕ} [Fact (Nat.Prime p)] (A B D : Finset (ZMod p)) : Prop
+number of parameters: 5
+fields:
+  GirFive.Full.zero : 0 ∉ D
+  GirFive.Full.left : A ⊆ D
+  GirFive.Full.right : B ⊆ D
+  GirFive.Full.apart : Disjoint A (-B)
+  GirFive.Full.cover : A ∪ -B = D ∪ -D
+  GirFive.Full.order : A.card ≤ B.card
+constructor:
+  GirFive.Full.mk {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (zero : 0 ∉ D) (left : A ⊆ D) (right : B ⊆ D)
+    (apart : Disjoint A (-B)) (cover : A ∪ -B = D ∪ -D) (order : A.card ≤ B.card) : GirFive.Full A B D
+@[reducible] def GirFive.Labels.Allowed : Type :=
+{ ij : Fin 6 × Fin 6 // ↑ij.1 + ↑ij.2 ≤ 7 }
+def GirFive.Labels.valK : {K : Type} → [Field K] → ℕ → K :=
+fun {K : Type} [Field K] (n : ℕ) => ↑(n + 1)
+def GirFive.Labels.roots : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → GirFive.Labels F K → Set F :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) =>
+  {a : F | ¬∃ (i : Fin 9), L.label a⁻¹ = GirFive.Labels.valK ↑i}
+@[reducible] def GirFive.Labels.fibre : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → GirFive.Labels F K → K → Type :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) (t : K) => { u : F // L.label u = t }
+@[reducible] def GirFive.Labels.Code : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → GirFive.Labels F K → Type :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) =>
+  Fin 14 ×
+    (ij : GirFive.Labels.Allowed) × L.fibre (GirFive.Labels.valK ↑(↑ij).1) × L.fibre (GirFive.Labels.valK ↑(↑ij).2)
+def GirFive.Labels.encode : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → (L : GirFive.Labels F K) → L.Code → F × F :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) (x : L.Code) =>
+  ((L.factor x.1 * ↑x.2.snd.1)⁻¹, -(L.factor x.1 * ↑x.2.snd.2)⁻¹)
+def GirFive.Labels.arcs : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → GirFive.Labels F K → Set (F × F) :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) => Set.range L.encode
+def GirFive.Labels.pattern : {F K : Type} →
+  [inst : Field F] → [inst_1 : Field K] → [inst_2 : CharP K 13] → GirFive.Labels F K → GirFive.Pattern F :=
+fun {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) =>
+  { roots := L.roots, arcs := L.arcs, left := GirFive.Labels.slope✝ L,
+    right := fun (y : F) => -GirFive.Labels.slope✝ L (-y), zero_mem := ⋯, no_chain := ⋯, left_out := ⋯, right_out := ⋯,
+    compatible := ⋯, triangle := ⋯ }
+@[reducible] def GirFive.BaseField : Type :=
+GaloisField 13 2
+def GirFive.baseCoordinates : GirFive.BaseField ≃ₗ[ZMod 13] Fin 2 → ZMod 13 :=
+LinearEquiv.ofFinrankEq GirFive.BaseField (Fin 2 → ZMod 13) GirFive.baseCoordinates._proof_6
+def GirFive.directionIndex : Fin 14 ≃ Option (ZMod 13) :=
+Fintype.equivOfCardEq GirFive.directionIndex._proof_2
+def GirFive.directionVec : Option (ZMod 13) → Fin 2 → ZMod 13 :=
+fun (x : Option (ZMod 13)) =>
+  match (motive := Option (ZMod 13) → Fin 2 → ZMod 13) x with
+  | none => ![0, 1]
+  | some t => ![1, t]
+def GirFive.direction : Fin 14 → GirFive.BaseField :=
+fun (i : Fin 14) => GirFive.baseCoordinates.symm (GirFive.directionVec (GirFive.directionIndex i))
+@[reducible] def GirFive.LabelExtension : ℕ → Type :=
+fun (h : ℕ) => FiniteField.Extension GirFive.BaseField 13 (h + 1)
+def GirFive.extensionCoordinates : (h : ℕ) →
+  GirFive.LabelExtension h ≃ₗ[GirFive.BaseField] Fin (h + 1) → GirFive.BaseField :=
+fun (h : ℕ) => LinearEquiv.ofFinrankEq (GirFive.LabelExtension h) (Fin (h + 1) → GirFive.BaseField) ⋯
+def GirFive.labelLinear : (h : ℕ) → GirFive.LabelExtension h →ₗ[GirFive.BaseField] GirFive.BaseField :=
+fun (h : ℕ) =>
+  { toFun := fun (x : GirFive.LabelExtension h) => (GirFive.extensionCoordinates h) x 0, map_add' := ⋯, map_smul' := ⋯ }
+def GirFive.labelFiberEquiv : (h : ℕ) →
+  (c : GirFive.BaseField) →
+    { x : GirFive.LabelExtension h // (GirFive.labelLinear h) x = c } ≃ (Fin h → GirFive.BaseField) :=
+fun (h : ℕ) (c : GirFive.BaseField) =>
+  {
+    toFun := fun (x : { x : GirFive.LabelExtension h // (GirFive.labelLinear h) x = c }) (i : Fin h) =>
+      (GirFive.extensionCoordinates h) (↑x) i.succ,
+    invFun := fun (f : Fin h → GirFive.BaseField) => ⟨(GirFive.extensionCoordinates h).symm (Fin.cons c f), ⋯⟩,
+    left_inv := ⋯, right_inv := ⋯ }
+def GirFive.fieldLabels : (h : ℕ) → GirFive.Labels (GirFive.LabelExtension h) GirFive.BaseField :=
+fun (h : ℕ) =>
+  { label := (GirFive.labelLinear h).toAddMonoidHom,
+    factor := fun (i : Fin 14) => (algebraMap GirFive.BaseField (GirFive.LabelExtension h)) (GirFive.direction i),
+    dir := GirFive.direction, fac_ne := ⋯, dir_ne := GirFive.direction_ne, equivariant := ⋯, disjoint := ⋯,
+    uniform := ⋯ }
+structure GirFive.Labels (F K : Type) [Field F] [Field K] [CharP K 13] : Type
+number of parameters: 5
+fields:
+  GirFive.Labels.label : F →+ K
+  GirFive.Labels.factor : Fin 14 → F
+  GirFive.Labels.dir : Fin 14 → K
+  GirFive.Labels.fac_ne : ∀ (i : Fin 14), self.factor i ≠ 0
+  GirFive.Labels.dir_ne : ∀ (i : Fin 14), self.dir i ≠ 0
+  GirFive.Labels.equivariant : ∀ (i : Fin 14) (x : F), self.label (self.factor i * x) = self.dir i * self.label x
+  GirFive.Labels.disjoint : ∀ {i j : Fin 14} {a b : ℕ},
+      1 ≤ a → a ≤ 12 → 1 ≤ b → b ≤ 12 → self.dir i * ↑a = self.dir j * ↑b → i = j
+  GirFive.Labels.uniform : ∀ (c : K), Nat.card { x : F // self.label x = c } * 169 = Nat.card F
+constructor:
+  GirFive.Labels.mk {F K : Type} [Field F] [Field K] [CharP K 13] (label : F →+ K) (factor : Fin 14 → F)
+    (dir : Fin 14 → K) (fac_ne : ∀ (i : Fin 14), factor i ≠ 0) (dir_ne : ∀ (i : Fin 14), dir i ≠ 0)
+    (equivariant : ∀ (i : Fin 14) (x : F), label (factor i * x) = dir i * label x)
+    (disjoint : ∀ {i j : Fin 14} {a b : ℕ}, 1 ≤ a → a ≤ 12 → 1 ≤ b → b ≤ 12 → dir i * ↑a = dir j * ↑b → i = j)
+    (uniform : ∀ (c : K), Nat.card { x : F // label x = c } * 169 = Nat.card F) : GirFive.Labels F K
+structure GirFive.Pattern (F : Type) [Field F] : Type
+number of parameters: 2
+fields:
+  GirFive.Pattern.roots : Set F
+  GirFive.Pattern.arcs : Set (F × F)
+  GirFive.Pattern.left : F → F
+  GirFive.Pattern.right : F → F
+  GirFive.Pattern.zero_mem : 0 ∈ self.roots
+  GirFive.Pattern.no_chain : ∀ {x y z : F}, (x, y) ∈ self.arcs → (y, z) ∈ self.arcs → False
+  GirFive.Pattern.left_out : ∀ {x y : F}, (x, y) ∈ self.arcs → self.left x ∉ self.roots
+  GirFive.Pattern.right_out : ∀ {x y : F}, (x, y) ∈ self.arcs → -self.right y ∉ self.roots
+  GirFive.Pattern.compatible : ∀ {x y : F}, (x, y) ∈ self.arcs → self.left x * y = self.right y * x
+  GirFive.Pattern.triangle : ∀ {x y a : F}, (x, y) ∈ self.arcs → a ∈ self.roots → self.left x * y ≠ a * (y - x)
+constructor:
+  GirFive.Pattern.mk {F : Type} [Field F] (roots : Set F) (arcs : Set (F × F)) (left right : F → F)
+    (zero_mem : 0 ∈ roots) (no_chain : ∀ {x y z : F}, (x, y) ∈ arcs → (y, z) ∈ arcs → False)
+    (left_out : ∀ {x y : F}, (x, y) ∈ arcs → left x ∉ roots) (right_out : ∀ {x y : F}, (x, y) ∈ arcs → -right y ∉ roots)
+    (compatible : ∀ {x y : F}, (x, y) ∈ arcs → left x * y = right y * x)
+    (triangle : ∀ {x y a : F}, (x, y) ∈ arcs → a ∈ roots → left x * y ≠ a * (y - x)) : GirFive.Pattern F
+@[reducible] def GirFive.Pattern.Vertex : {F : Type} → [inst : Field F] → GirFive.Pattern F → Type :=
+fun {F : Type} [Field F] (P : GirFive.Pattern F) => (↑P.roots ⊕ F) × F
+def GirFive.Pattern.Step : {F : Type} → [inst : Field F] → (P : GirFive.Pattern F) → P.Vertex → P.Vertex → Prop :=
+fun {F : Type} [Field F] (P : GirFive.Pattern F) (u v : P.Vertex) =>
+  match u.1, v.1 with
+  | Sum.inl a, Sum.inr x => v.2 - u.2 = ↑a * x
+  | Sum.inr x, Sum.inr y => (x, y) ∈ P.arcs ∧ v.2 - u.2 = P.left x * y
+  | x, x_1 => False
+def GirFive.Pattern.graph : {F : Type} → [inst : Field F] → (P : GirFive.Pattern F) → SimpleGraph P.Vertex :=
+fun {F : Type} [Field F] (P : GirFive.Pattern F) =>
+  { Adj := fun (u v : P.Vertex) => P.Step u v ∨ P.Step v u, symm := ⋯, loopless := ⋯ }
+def GirFive.ShortFree : {V : Type} → SimpleGraph V → Prop :=
+fun {V : Type} (G : SimpleGraph V) =>
+  (∀ (x y z : V), G.Adj x y → G.Adj y z → ¬G.Adj z x) ∧
+    ∀ (x y u v : V), x ≠ y → G.Adj x u → G.Adj y u → G.Adj x v → G.Adj y v → u = v
+def GirFive.smallPairs : List (ℕ × ℕ) :=
+[(3, 2), (3, 3), (3, 4), (5, 2), (5, 3), (7, 2), (7, 3), (11, 2), (13, 2), (17, 2), (19, 2), (23, 2), (29, 2), (31, 2),
+  (37, 2), (41, 2), (43, 2), (47, 2), (53, 2), (59, 2), (61, 2), (67, 2), (71, 2), (73, 2), (79, 2)]
+def GirFive.smallCheck : ℕ → ℕ → Bool :=
+fun (p r : ℕ) =>
+  (List.range p).all fun (d : ℕ) =>
+    (List.range (p / 2 + 1)).all fun (j : ℕ) =>
+      if 2 * j ≤ p - 1 - d ∧ p / 2 - j ≤ d then
+        decide (GirFive.StrictWithin p (p ^ r) d (GirFive.cap p d j) ∨ p = 13 ∧ r = 2 ∧ d = 9 ∧ j = 0)
+      else true
+def GirFive.StrictWithin : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun (p Q d E : ℕ) =>
+  6018307841 * 8 * ((p - 1) * Q * (Q - d) + (Q - 1) * E) ^ 2 < 6032412800 * (p - 1) ^ 2 * Q * (2 * Q - d) ^ 3
+def GirFive.reps : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → ZMod p → ℕ :=
+fun {p : ℕ} (A B : Finset (ZMod p)) (x : ZMod p) => {y ∈ A | x - y ∈ B}.card
+def GirFive.joint : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → Finset (ZMod p) → ℕ :=
+fun {p : ℕ} (A B D : Finset (ZMod p)) => ∑ x ∈ D, GirFive.reps A B x
+def GirFive.PollardAt : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun (p : ℕ) [Fact (Nat.Prime p)] =>
+  ∀ (A B : Finset (ZMod p)),
+    ∀ t ≤ A.card, t ≤ B.card → t * min p (A.card + B.card - t) ≤ ∑ x : ZMod p, min t (GirFive.reps A B x)
+GirFive.all_directions {p r : ℕ} [Fact (Nat.Prime p)] (hp : 3 ≤ p) (hr : 2 ≤ r) {ι : Type} [Fintype ι] [Nonempty ι]
+  (hi : Fintype.card ι * (p - 1) = p ^ r - 1) (D : Finset (ZMod p)) (hz : 0 ∉ D) (A B : ι → Finset (ZMod p)) (E : ι → ℕ)
+  (ha : ∀ (i : ι), A i ⊆ D) (hb : ∀ (i : ι), B i ⊆ D) (hab : ∀ (i : ι), Disjoint (A i) (-B i))
+  (he : ∀ (i : ι), E i ≤ GirFive.joint (A i) (B i) D) :
+  have Q := p ^ r;
+  have left := 6018307841 * 8 * (Q * (Q - D.card) + ∑ i : ι, E i) ^ 2;
+  have right := 6032412800 * Q * (2 * Q - D.card) ^ 3;
+  left ≤ right ∧ (left = right → p = 13 ∧ r = 2 ∧ D.card = 9)
+GirFive.bipartite_bound {V : Type} [Finite V] (G : SimpleGraph V) (hc : G.Colorable 2)
+  (hq : ∀ (x y u v : V), x ≠ y → G.Adj x u → G.Adj y u → G.Adj x v → G.Adj y v → u = v) :
+  8 * Nat.card ↑G.edgeSet ^ 2 ≤ Nat.card V ^ 3 + 8 * Nat.card V * Nat.card ↑G.edgeSet
+GirFive.Labels.card_roots {F K : Type} [Field F] [Field K] [CharP K 13] [Finite F] (L : GirFive.Labels F K) :
+  Nat.card ↑L.roots * 169 = 160 * Nat.card F
+GirFive.Labels.card_code {F K : Type} [Field F] [Field K] [CharP K 13] [Finite F] (L : GirFive.Labels F K) :
+  Nat.card L.Code * 169 ^ 2 = 420 * Nat.card F ^ 2
+GirFive.comparison (N t : ℕ) :
+  ∃ (V : Type) (G : SimpleGraph V),
+    Finite V ∧
+      GirFive.ShortFree G ∧
+        N < Nat.card V ∧
+          ∀ (W : Type) [Finite W] (H : SimpleGraph W),
+            Nat.card W = Nat.card V →
+              H.Colorable 2 →
+                (∀ (x y u v : W), x ≠ y → H.Adj x u → H.Adj y u → H.Adj x v → H.Adj y v → u = v) →
+                  (t + 1) ^ 2 * 6018307841 * Nat.card ↑G.edgeSet ^ 2 ≥ 6032412800 * t ^ 2 * Nat.card ↑H.edgeSet ^ 2
+GirFive.Labels.encode_injective {F K : Type} [Field F] [Field K] [CharP K 13] (L : GirFive.Labels F K) :
+  Function.Injective L.encode
+GirFive.Pattern.card_vertex {F : Type} [Field F] [Finite F] (P : GirFive.Pattern F) :
+  Nat.card P.Vertex = (Nat.card ↑P.roots + Nat.card F) * Nat.card F
+GirFive.Pattern.card_edges {F : Type} [Field F] [Finite F] (P : GirFive.Pattern F) :
+  Nat.card ↑P.graph.edgeSet = (Nat.card ↑P.roots * Nat.card F + Nat.card ↑P.arcs) * Nat.card F
+GirFive.directionVec_ne (t : Option (ZMod 13)) : GirFive.directionVec t ≠ 0
+GirFive.directionVec_disjoint {s t : Option (ZMod 13)} {a b : ℕ} (ha : 1 ≤ a) (ha' : a ≤ 12) (hb : 1 ≤ b) (hb' : b ≤ 12)
+  (he : ↑a • GirFive.directionVec s = ↑b • GirFive.directionVec t) : s = t
+GirFive.direction_ne (i : Fin 14) : GirFive.direction i ≠ 0
+GirFive.direction_disjoint {i j : Fin 14} {a b : ℕ} (ha : 1 ≤ a) (ha' : a ≤ 12) (hb : 1 ≤ b) (hb' : b ≤ 12)
+  (he : GirFive.direction i * ↑a = GirFive.direction j * ↑b) : i = j
+GirFive.Labels.counts {F K : Type} [Field F] [Field K] [CharP K 13] [Finite F] (L : GirFive.Labels F K) (t : ℕ)
+  (ht : Nat.card F = 169 * t) :
+  Nat.card L.pattern.Vertex = 55601 * t ^ 2 ∧ Nat.card ↑L.pattern.graph.edgeSet = 4640740 * t ^ 3
+GirFive.family (h : ℕ) :
+  ∃ (V : Type) (G : SimpleGraph V),
+    Finite V ∧ GirFive.ShortFree G ∧ Nat.card V = 55601 * (169 ^ h) ^ 2 ∧ Nat.card ↑G.edgeSet = 4640740 * (169 ^ h) ^ 3
+GirFive.arbitrarily_large (N : ℕ) :
+  ∃ (V : Type) (G : SimpleGraph V),
+    Finite V ∧
+      GirFive.ShortFree G ∧ N < Nat.card V ∧ 6018307841 * 8 * Nat.card ↑G.edgeSet ^ 2 = 6032412800 * Nat.card V ^ 3
+GirFive.improves :
+  6032412800 * 175 ^ 2 * 67 ^ 3 > 6018307841 * 164 ^ 2 * 70 ^ 3 ∧ 6032412800 * 1000000 ^ 2 > 6018307841 * 1001171 ^ 2
+GirFive.baseField_card : Nat.card GirFive.BaseField = 169
+GirFive.labelExtension_card (h : ℕ) : Nat.card (GirFive.LabelExtension h) = 169 ^ (h + 1)
+GirFive.labels_exist (h : ℕ) :
+  ∃ (F : Type) (K : Type) (instF : Field F) (instK : Field K) (instChar : CharP K 13) (_ : Finite F),
+    Nat.card F = 169 ^ (h + 1) ∧ Nonempty (GirFive.Labels F K)
+GirFive.Pattern.shortFree {F : Type} [Field F] (P : GirFive.Pattern F) : GirFive.ShortFree P.graph
+GirFive.sum_cap {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (pol : GirFive.PollardAt p)
+  (hf : GirFive.Full A B D) (l : ℕ) (hl : A.card + B.card = 2 * l) :
+  GirFive.joint A B D + (2 * l - D.card) ^ 2 / 4 ≤ A.card * B.card
+GirFive.skew_cap {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (hp : 3 ≤ p) (hf : GirFive.Full A B D) (l : ℕ)
+  (hl : A.card + B.card = 2 * l) (hd : D.card ≤ l + 1) : GirFive.joint A B D ≤ D.card * (D.card - 1) / 2
+GirFive.StrictWithin.mono {p Q d E F : ℕ} (hf : GirFive.StrictWithin p Q d F) (he : E ≤ F) :
+  GirFive.StrictWithin p Q d E
+GirFive.optimal {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (hp : 3 ≤ p) (r : ℕ) (hr : 2 ≤ r) (hz : 0 ∉ D)
+  (ha : A ⊆ D) (hb : B ⊆ D) (hab : Disjoint A (-B)) (E : ℕ) (he : E ≤ GirFive.joint A B D) :
+  GirFive.Within p (p ^ r) D.card E ∧ (¬GirFive.StrictWithin p (p ^ r) D.card E → p = 13 ∧ r = 2 ∧ D.card = 9 ∧ E = 30)
+GirFive.Pattern.step_asymm {F : Type} [Field F] (P : GirFive.Pattern F) {u v : P.Vertex} (h : P.Step u v) : ¬P.Step v u
+GirFive.pollard (p : ℕ) [Fact (Nat.Prime p)] : GirFive.PollardAt p
+GirFive.reps_pairs {p : ℕ} [Fact (Nat.Prime p)] (A B : Finset (ZMod p)) (x : ZMod p) :
+  GirFive.reps A B x = {ab ∈ A ×ˢ B | ab.1 + ab.2 = x}.card
+GirFive.reps_total {p : ℕ} [Fact (Nat.Prime p)] (A B : Finset (ZMod p)) :
+  ∑ x : ZMod p, GirFive.reps A B x = A.card * B.card
+GirFive.joint_pairs {p : ℕ} [Fact (Nat.Prime p)] (A B D : Finset (ZMod p)) :
+  GirFive.joint A B D = {ab ∈ A ×ˢ B | ab.1 + ab.2 ∈ D}.card
+GirFive.reps_comm {p : ℕ} [Fact (Nat.Prime p)] (A B : Finset (ZMod p)) (x : ZMod p) :
+  GirFive.reps A B x = GirFive.reps B A x
+GirFive.saturate {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (hz : 0 ∉ D) (ha : A ⊆ D) (hb : B ⊆ D)
+  (hab : Disjoint A (-B)) :
+  ∃ (A' : Finset (ZMod p)) (B' : Finset (ZMod p)), GirFive.Full A' B' D ∧ GirFive.joint A B D ≤ GirFive.joint A' B' D
+GirFive.Full.parameters {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (hp : 3 ≤ p) (hf : GirFive.Full A B D) :
+  ∃ (l : ℕ) (j : ℕ), A.card + B.card = 2 * l ∧ 2 * l + 2 * j = p - 1 ∧ D.card ≤ 2 * l ∧ l ≤ D.card
+GirFive.small_bound (p r d j : ℕ) (hp : Nat.Prime p) (hp3 : 3 ≤ p) (hr : 2 ≤ r) (hq : p ^ r < 80 * p) (hd : d ≤ p - 1)
+  (hj : 2 * j ≤ p - 1 - d) (hl : p / 2 - j ≤ d) :
+  GirFive.StrictWithin p (p ^ r) d (GirFive.cap p d j) ∨ p = 13 ∧ r = 2 ∧ d = 9 ∧ j = 0
+GirFive.small_checks : (GirFive.smallPairs.all fun (pr : ℕ × ℕ) => GirFive.smallCheck pr.1 pr.2) = true
+GirFive.small_parameter_bounds (p r : ℕ) (hp3 : 3 ≤ p) (hr : 2 ≤ r) (hq : p ^ r < 80 * p) : p < 80 ∧ r < 5
+GirFive.small_pair_mem (p r : ℕ) (hp : Nat.Prime p) (hp3 : 3 ≤ p) (hr : 2 ≤ r) (hq : p ^ r < 80 * p) :
+  (p, r) ∈ GirFive.smallPairs
+GirFive.smallCheck_sound (p r d j : ℕ) (hc : GirFive.smallCheck p r = true) (hp3 : 3 ≤ p) (hd : d ≤ p - 1)
+  (hj : 2 * j ≤ p - 1 - d) (hl : p / 2 - j ≤ d) :
+  GirFive.StrictWithin p (p ^ r) d (GirFive.cap p d j) ∨ p = 13 ∧ r = 2 ∧ d = 9 ∧ j = 0
+GirFive.StrictWithin.le {p Q d E : ℕ} (h : GirFive.StrictWithin p Q d E) : GirFive.Within p Q d E
+GirFive.symmetric_cap {p : ℕ} [Fact (Nat.Prime p)] {A B D : Finset (ZMod p)} (hp : 3 ≤ p) (pol : GirFive.PollardAt p)
+  (hf : GirFive.Full A B D) (l j : ℕ) (hl : A.card + B.card = 2 * l) (hj : 2 * l + 2 * j = p - 1) :
+  GirFive.joint A B D + ((GirFive.gcap l (p - 1 - D.card - j) + GirFive.gcap l j) / 2 - (p - 1 - D.card) * (2 * j)) ≤
+    A.card * B.card
+GirFive.tail_bound (p Q d l E : ℕ) (hp : 3 ≤ p) (hq : 80 * p ≤ Q) (hd : d ≤ p - 1) (hl : 2 * l ≤ p - 1)
+  (he : E + (2 * l - d) ^ 2 / 4 ≤ l ^ 2) : GirFive.StrictWithin p Q d E

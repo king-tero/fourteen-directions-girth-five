@@ -1,0 +1,512 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fourteen directions for graphs of girth at least five},
+ pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory},
+ pdfkeywords={girth five, Zarankiewicz numbers, Erdos problem 573, finite fields}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\title{\bfseries Fourteen directions for graphs of girth at least five}
+\author{Bernardo Quintero\\[-1pt]
+\small\href{https://orcid.org/0009-0001-4667-150X}{ORCID 0009-0001-4667-150X}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+We construct arbitrarily large $n$-vertex graphs without triangles or
+four-cycles having more than $1.001171(n/2)^{3/2}$ edges. The construction
+uses the affine matchings of Howe, Huffman, Kohlmeyer and Kruer. We
+partition the nonzero labels by the fourteen directions of the affine
+plane over $\F_{13}$. The gain over Nagy's bound concerns the limit superior.
+His smaller asymptotic factor holds for all sufficiently large orders
+up to a vanishing error. We also determine the largest constant obtainable when the
+labels are partitioned by the one-dimensional subspaces over a prime
+field as specified here.
+\end{abstract}
+
+\section{The edge ratio}
+
+How much does a graph gain by allowing odd cycles of length at least
+five? Write $f(n)=\ex(n,\{C_3,C_4\})$ and let $z(n,C_4)$ be the
+maximum number of edges in a bipartite $C_4$-free graph on $n$ vertices.
+The latter is asymptotic to $(n/2)^{3/2}$ by the standard
+pair count, the incidence graphs of projective planes and the
+density of primes \cite[Section~1]{N}. Erd\H{o}s conjectured that
+$f(n)$ has the same leading term. See the discussion in
+Erd\H{o}s and Simonovits \cite[pp.~277--278]{ES} and Problem~573 in
+Bloom's collection \cite{B}.
+
+Howe, Huffman, Kohlmeyer and Kruer \cite[Theorem~1.1]{HHKK}
+disproved the conjecture. On an infinite sequence of orders their
+graphs have edge ratio $e/(n/2)^{3/2}$ tending to $1.0000452\ldots$.
+Allen, Keevash, Sudakov and Verstra\"ete
+\cite[Conjecture~1.7]{AKSV} predicted a gap even for the limit
+inferior. Nagy \cite[Theorem~1.3]{N} proved their conjecture by showing
+\[
+ \liminf_{n\to\infty}\frac{f(n)}{z(n,C_4)}
+ \ \ge\ \frac{164}{175}\left(\frac{70}{67}\right)^{3/2}
+ =1.00078469\ldots .
+\]
+We change the labels in the construction of Howe and his coauthors.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $m$, put $q=169^m$. There is a graph of
+girth at least five with
+\[
+ n=\frac{329}{169}q^2\qquad\text{and}\qquad
+ e=\frac{27460}{169^2}q^3.
+\]
+Consequently
+\begin{equation}\label{eq:rho}
+ \limsup_{n\to\infty}\frac{f(n)}{z(n,C_4)}
+ \ \ge\ \rho:=\sqrt{\frac{6032412800}{6018307841}}
+ =1.00117115\ldots .
+\end{equation}
+\end{theorem}
+
+Every graph in the theorem has edge ratio exactly $\rho$.
+The first one has $55\,601$ vertices and $4\,640\,740$ edges.
+The constant $\rho$ exceeds both $1.001171$ and the lower bound
+on the limit superior implied by Nagy's theorem. Successive orders
+differ by a factor of $169^2$, so the subsequence bound
+does not improve Nagy's guarantee for all orders.
+
+The construction starts with two families of columns. We delete some
+columns from the first family and add matchings within the second.
+The difficulty is to use the same deletions to protect many different
+matchings from short cycles. Howe and his coauthors do this by
+partitioning a multiplicative group into dilates of a short interval
+and its negative. In their example $\{1,\ldots,7\}$ represents the
+seven cosets of the subgroup of seventh powers in $\F_{659}^\times$.
+
+Instead we use a plane as the label space. On every line through the
+origin we have a copy of the same prime field, so a half-interval and
+its negative automatically cover that line away from zero. The lines
+can be used independently. Only an addition problem on one line
+remains.
+
+Section~\ref{sec:graph} gives the construction and the proof
+of Theorem~\ref{thm:main}. Section~\ref{sec:opt} allows arbitrary sets
+on each line and uses Pollard's theorem twice to show why the choice
+of thirteen is optimal in this family.
+
+\section{The construction}\label{sec:graph}
+
+We use a column to mean a copy of $\F_q$ with a fixed first coordinate.
+There are two kinds of columns, called roots and leaves as in
+\cite{HHKK}. Columns of different kinds are disjoint even when they
+have the same first coordinate.
+
+\subsection{Labels on lines}
+
+Write $K=\F_{169}\subseteq F=\F_q$. Choose a surjective $K$-linear
+map $T:F\to K$, for example the first coordinate in a basis. Each
+label has $q/169$ preimages. In the prime field inside $K$ take
+\[
+ I=\{1,\ldots,6\},\qquad D=\{1,\ldots,9\}.
+\]
+Choose one nonzero vector $\mu$ from each of the fourteen
+one-dimensional $\F_{13}$-subspaces of $K$. The sets $\mu I$ and
+$-\mu I$ over these fourteen choices partition $K^\times$, since
+$I$ and $-I$ partition $\F_{13}^\times$.
+
+Use all leaf columns $x\in F$ and the root columns
+\[
+ R=\{a\in F:T(a^{-1})\notin D\}.
+\]
+Here and below $0^{-1}=0$ by convention, so $0\in R$.
+For each $\mu$, define two sets of leaf columns
+\[
+ B_\mu=\{(\mu v)^{-1}:T(v)\in I\},\qquad
+ C_\mu=\{-(\mu w)^{-1}:T(w)\in I\}.
+\]
+The reciprocal labels $T(x^{-1})$ of these sets lie in $\mu I$ and
+$-\mu I$, respectively, by linearity. Each leaf column with nonzero
+reciprocal label occurs exactly once. The remaining columns,
+including $x=0$, will meet only roots.
+
+\subsection{The matchings}
+
+Join a root $(a,s)$ and a leaf $(x,t)$ whenever
+\begin{equation}\label{eq:root}
+ t-s=ax.
+\end{equation}
+For $x=(\mu v)^{-1}\in B_\mu$ and $y=-(\mu w)^{-1}\in C_\mu$,
+join the leaves $(x,t)$ and $(y,u)$ whenever
+\begin{equation}\label{eq:leaf}
+ u-t=\mu xy\qquad\text{and}\qquad T(v+w)\in D.
+\end{equation}
+These are all the edges. For fixed columns the difference equation
+specifies a perfect matching. The equations are those of
+\cite[Section~3]{HHKK}, whose Section~7 identifies the underlying
+three-part construction of Lv, Lu and Fang
+\cite[proof of Theorem~2]{LLF}.
+
+There are two reasons for using $D$. Its first six elements exclude
+the common neighbours that could produce four-cycles. The extra
+three allow more leaf matchings without producing triangles. For
+instance, the label pair $(3,6)$ gives a matching, whereas $(4,6)$ does
+not.
+
+\begin{lemma}\label{lem:short}
+The graph contains neither a triangle nor a four-cycle.
+\end{lemma}
+
+\begin{proof}
+A triangle must have one root and one edge of
+\eqref{eq:leaf}, since the roots are independent and the leaves
+span a bipartite graph. Subtracting the two root equations gives
+$a(y-x)=\mu xy$. Both $x$ and $y$ are nonzero. Division by $\mu xy$
+now gives $a(v+w)=1$, contrary to $T(v+w)\in D$ and $a\in R$.
+
+For a four-cycle, group together the roots, make each $B_\mu$ and
+each $C_\mu$ a separate group of columns, and put the unused leaf
+columns in one last group. All groups are independent. The graph on these groups is contained in
+a star with a matching among its leaves. A four-cycle visiting four
+distinct groups would project to a four-cycle in this graph. Such a
+cycle would contain a two-edge path among the leaves, which a matching
+cannot contain. Thus a group repeats, and since consecutive groups
+differ, two opposite vertices lie in the same group.
+
+Two distinct roots $(a,s),(a',s')$ with a common leaf satisfy
+$(a-a')x=s'-s$. Thus $a\ne a'$ and both coordinates of the leaf are
+determined. The same calculation gives at most one common root to any
+two distinct leaves. This settles the unused group.
+
+Suppose now that $(x,t),(x',t')$ belong to the same $B_\mu$.
+Common neighbours among the roots and among the leaves would give,
+respectively,
+\[
+ t-t'=a(x-x'),\qquad t-t'=-\mu y(x-x').
+\]
+If $x=x'$ neither is possible. Otherwise each equation determines
+at most one column, and the matching determines the vertex in it.
+Having both kinds of neighbour would force
+$a=-\mu y=w^{-1}$, whose reciprocal label belongs to $I\subseteq D$.
+For two leaves in $C_\mu$ the corresponding slopes are $a$ and
+$\mu x=v^{-1}$, with the same contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+There are $160q/169$ root columns and $q$ leaf columns.
+They account for $329q^2/169$ vertices and $160q^3/169$ edges
+between roots and leaves. Of the $36$ ordered pairs in $I^2$, exactly
+six have sum greater than nine, with no wraparound modulo thirteen.
+Each of the other thirty gives $(q/169)^2$ pairs of columns and hence
+$q(q/169)^2$ edges in a given direction. In all,
+\[
+ e=\frac{160}{169}q^3+14\cdot30\,\frac{q^3}{169^2}
+   =\frac{27460}{169^2}q^3 .
+\]
+Lemma~\ref{lem:short} proves the girth assertion. Substitution gives
+$8e^2/n^3=\rho^2$, and letting $m$ tend to infinity
+gives~\eqref{eq:rho}.
+\end{proof}
+
+\section{How much can the directions gain?}\label{sec:opt}
+
+Let $p$ be an odd prime, $Q=p^r$ with $r\ge2$, and $q=Q^m$ with
+$m\ge1$. Use $K=\F_Q$, $F=\F_q$ and a surjective $K$-linear
+map $T:F\to K$. This time take any $D\subseteq\F_p^\times$ of size
+$d$. As before, retain exactly the roots whose reciprocal labels lie
+outside $D$ and use all leaf columns.
+
+For each one-dimensional $\F_p$-subspace of $K$ choose a nonzero
+representative $\mu$. Allow two label sets $A,B$, possibly equal,
+on that direction, subject to
+\begin{equation}\label{eq:scope}
+ A,B\subseteq D,\qquad A\cap(-B)=\varnothing .
+\end{equation}
+Use $T(v)\in A$ in $B_\mu$ and $T(w)\in B$ in $C_\mu$, with the same
+rules \eqref{eq:root} and \eqref{eq:leaf}. Here $A,B$ are sets of labels and $B_\mu,C_\mu$
+are sets of columns. The label sets may vary with $\mu$. Condition~\eqref{eq:scope} keeps the two sides disjoint,
+and Lemma~\ref{lem:short} applies verbatim.
+
+\begin{theorem}\label{thm:best}
+In this family the largest edge ratio is $\rho$.
+Attaining it requires $p=13$, $r=2$ and $d=9$.
+\end{theorem}
+
+The theorem concerns a common deletion set in the prime field.
+It leaves open constructions with more general deletion sets or
+different matchings.
+
+For sets $A,B,D$ on one direction, put
+\[
+ E=|\{(a,b)\in A\times B:a+b\in D\}|.
+\]
+Let $\overline E$ be the average of $E$ over the $(Q-1)/(p-1)$
+directions. Inversion, extended by $0^{-1}=0$, permutes $F$, and
+$0\in R$. Thus $|R|=q-dq/Q$ and $n=(2-d/Q)q^2$. In a direction
+with count $E_\mu$, there are $E_\mu(q/Q)^2$ pairs of columns,
+each with a perfect matching of $q$ edges. Including the root edges
+gives
+\[
+ e=(1-d/Q)q^3+q(q/Q)^2\sum_\mu E_\mu.
+\]
+Dividing by $(n/2)^{3/2}$ gives
+\begin{equation}\label{eq:average}
+ R(p,Q,d,\overline E)
+ =\frac{1-d/Q+\dfrac{Q-1}{p-1}\,\overline E/Q^2}
+        {(1-d/(2Q))^{3/2}}.
+\end{equation}
+Since this increases with $\overline E$, it suffices to bound the
+best single direction. We need to take account of the disjointness
+condition as well as the number of possible sums.
+
+\subsection{Two counts of the missing sums}
+
+We may enlarge $A$ and $B$ until $A\cup(-B)=D\cup(-D)$. Indeed, an
+unused element of $D$ outside $A\cup(-B)$ can be added to $A$, and
+an unused element of $-D$ can be added to $-B$. Neither operation
+decreases $E$. Interchange $A,B$ if necessary so that $a=|A|\le b=|B|$.
+
+Write $H=\F_p^\times\setminus D$ and $W=H\cap(-H)$. Put
+\[
+ h=|H|=p-1-d,\qquad |W|=2j,\qquad
+ 2l=p-1-2j=a+b.
+\]
+The size of $W$ is even since it is a union of opposite pairs.
+In particular $l\le b\le d$ and $ab\le l^2$. Since $D\subseteq
+A\cup(-B)$, we also have $d\le 2l$. For nonnegative
+integers $u$, define
+\[
+ G_l(u)=t(2u+1-t),\qquad t=\min(l,u).
+\]
+
+The factors of $G_l(u)$ have opposite parity, so $G_l(u)$ is even.
+
+\begin{lemma}\label{lem:cap}
+Suppose that $A,B$ satisfy \eqref{eq:scope}, $A\cup(-B)=D\cup(-D)$
+and $a=|A|\le |B|=b$.
+The loss $ab-E$ is at least each of
+\begin{align}
+ L_1&=\left\lfloor\frac{(2l-d)^2}{4}\right\rfloor,\label{eq:first}\\
+ L_2&=\frac{G_l(h-j)+G_l(j)}2-2jh.\label{eq:second}
+\end{align}
+If $d\le l+1$, then also $E\le\binom d2$.
+\end{lemma}
+
+\begin{proof}
+For subsets $U,V$ of $\F_p$, let $r_{U,V}(x)$ count ordered
+representations of $x$ as $u+v$. Pollard's theorem \cite{P} gives
+\begin{equation}\label{eq:pollard}
+ \sum_{x\in\F_p}\min(t,r_{U,V}(x))
+ \ge t\min(p,|U|+|V|-t)
+\end{equation}
+for integers $1\le t\le\min(|U|,|V|)$. At $t=0$ both sides vanish.
+Apply this with $U=A,V=B$.
+At most $dt$ of the sum comes from $D$. The other terms contribute
+at most $ab-E$, so $ab-E\ge t(2l-d-t)$. Taking
+$t=\lfloor(2l-d)/2\rfloor$ proves~\eqref{eq:first}.
+This choice is allowed because $2l-d\le a$.
+
+The first bound only uses the sizes. To use the signs, count the
+elements of $B$ which leave $B$ under translation. Put
+\[
+ g(x)=|\{y\in B:y-x\notin B\}|.
+\]
+Then $g(0)=0$ and $g(x)=g(-x)$, since the overlap of $B$ with its
+translate is the same in either direction. For $x\in H$, a point
+$y$ counted by $g(x)$ cannot have $y-x=0$, since $x\notin B$.
+As $B\cup(-A)=\F_p^\times\setminus W$, either $y-x\in -A$,
+giving a representation $x=(x-y)+y$, or $y-x\in W$. Hence
+\[
+ ab-E=\sum_{x\in H}r_{A,B}(x)
+ \ \ge\ \sum_{x\in H}g(x)-2jh.
+\]
+Here $0$ has no representation by~\eqref{eq:scope}.
+
+To bound the last sum from below, take any set $S\subseteq\F_p^\times$
+of size $2u$ with $u\le h$. Apply~\eqref{eq:pollard} to
+$B$ and $-(\F_p\setminus B)$, whose representation function is $g$.
+The threshold $t=\min(l,u)$ is at most $b$ and at most
+$h\le p-b$. Outside $S$, zero contributes nothing and the other
+$p-1-2u$ terms contribute at most $t$ each. Thus
+\[
+ \sum_{x\in S}g(x)\ge t(p-t)-t(p-1-2u)=G_l(u).
+\]
+By symmetry, twice the sum over $H$ equals the sum over
+$H\cup(-H)$ plus the sum over $W$. These sets have sizes $2(h-j)$
+and $2j$, proving~\eqref{eq:second}.
+
+Finally, $A\cap(-A)$ lies in $D\setminus B$ and has even size.
+When $d\le l+1$ this forces $A\cap(-A)=\varnothing$. Each eligible
+sum $x+y=z$, with $x\in A$ and $y\in B$, gives a pair of distinct
+elements $y,z$ of $D$. Its direction is determined, since at most
+one of $z-y$ and $y-z$ belongs to $A$. There are at most $\binom d2$
+such pairs.
+\end{proof}
+
+For the fourteen-direction example the distinction matters.
+We have $l=6$, $h=3$ and $j=0$. The first bound allows $34$
+pairs. The second forces a loss of six, exactly the six excluded in
+the construction.
+
+\subsection{The maximum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:best}]
+First we bound the range in which an improvement could occur.
+Write $k=p-1$. By~\eqref{eq:first},
+\[
+ 4E\le d(2k-d)+1.
+\]
+Indeed, $4E\le4l^2-(2l-d)^2+1=d(4l-d)+1$ and $2l\le k$.
+The enlargement preserves $d$ and can only increase $E$, so the
+bound holds before enlargement as well. Since
+$(1-d/(2Q))^{3/2}\ge1-3d/(4Q)$, equation~\eqref{eq:average} gives
+\[
+ R(p,Q,d,E)-1
+ \le \frac{E/k-d/4}{Q-3d/4}
+ \le \frac{k/16+1/(4k)}{Q-3k/4}.
+\]
+The last step uses $d(k-d)\le k^2/4$. If $Q\ge80p$, the last
+fraction is at most $1/954$. For $p=3$ substitute $k=2$ and
+$Q\ge240$. For $p\ge5$ the numerator is at most $5k/64$, while
+the denominator exceeds $(80-3/4)k$. In particular $R<\rho$.
+
+It remains to check $p^{r-1}<80$. The full range of the finite
+comparison is
+\[
+ \begin{gathered}
+  p=3,5,\ldots,79\text{ prime},\quad r\ge2,\quad p^{r-1}<80,\\
+  0\le d\le p-1,\quad
+  \max(0,(p-1)/2-d)\le j\le \lfloor(p-1-d)/2\rfloor .
+ \end{gathered}
+\]
+The bounds on $j$ express $l\le d$ and $2j\le h$.
+For each tuple use $C=l^2-\max(L_1,L_2)$, decreased to
+$\min(C,\binom d2)$ when $d\le l+1$. By the enlargement above,
+$E\le C$ for every admissible pair. The comparison is
+\begin{equation}\label{eq:test}
+ \frac{8\big((p-1)Q(Q-d)+(Q-1)C\big)^2}
+      {(p-1)^2 Q(2Q-d)^3}
+ \ \le\ \frac{6032412800}{6018307841}.
+\end{equation}
+The left side is $R(p,Q,d,C)^2$. Cross multiplication for all
+$5\,621$ tuples gives equality only at $(p,r,d,j)=(13,2,9,0)$,
+where $C=30$. The calculation appears below.
+Theorem~\ref{thm:main} attains this value.
+\end{proof}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Reproducing the comparison.}
+This Python code uses integer arithmetic.
+\begingroup\footnotesize
+\begin{verbatim}
+count, ties = 0, []
+for p in range(3, 80, 2):
+    if any(p % i == 0 for i in range(2, p)):
+        continue
+    r = 2
+    while p**(r-1) < 80:
+        Q = p**r
+        for d in range(p):
+            h = p-1-d
+            for j in range(max(0, p//2-d), h//2+1):
+                l = p//2-j
+                def G(u):
+                    t = min(l, u)
+                    return t*(2*u+1-t)
+                U = (2*l-d)**2 // 4
+                V = (G(h-j)+G(j))//2 - 2*j*h
+                C = l*l - max(U, V)
+                if d <= l+1:
+                    C = min(C, d*(d-1)//2)
+                a = 8*((p-1)*Q*(Q-d)+(Q-1)*C)**2
+                b = (p-1)**2 * Q * (2*Q-d)**3
+                gap = 6032412800*b - 6018307841*a
+                if gap < 0 or C < 0:
+                    raise ValueError((p,r,d,j))
+                if gap == 0:
+                    ties.append((p,r,d,j,C))
+                count += 1
+        r += 1
+print(count, ties)       # 5621 [(13, 2, 9, 0, 30)]
+\end{verbatim}
+\endgroup
+\end{minipage}
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development constructs the graphs in
+Theorem~\ref{thm:main}, excludes triangles and proves that two
+distinct vertices have at most one common neighbour. It also proves
+the following finite version of~\eqref{eq:rho}. Given positive
+integers $N,t$, there is such a graph of order $n>N$ with
+\[
+             e\ \ge\ \rho\,\frac{t}{t+1}\,z(n,C_4).
+\]
+Indeed, the pair count gives $8b^2\le n^3+8nb$ for the number $b$ of
+edges of any bipartite $C_4$-free graph of order $n$. Thus
+$b\le (n/2)^{3/2}+n$, and $n\ge8t^2$ suffices. The declaration
+\texttt{GirFive.comparison} proves the squared inequality directly.
+For Theorem~\ref{thm:best}, \texttt{GirFive.all\_directions} bounds
+the squared ratio from~\eqref{eq:average} under the label hypotheses,
+including the necessary conditions for equality. Its proof includes
+Pollard's inequality and the finite comparison. The general reduction
+from matchings to~\eqref{eq:average} is given in the text.
+
+\paragraph{Use of AI.}
+AI assisted with the construction, proofs, mathematical exposition,
+formalization and verification.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AKSV}
+P. Allen, P. Keevash, B. Sudakov and J. Verstra\"ete.
+\doi{10.1016/j.jctb.2014.01.007}{Tur\'an numbers of bipartite graphs plus an odd cycle}.
+\emph{J. Combin. Theory Ser. B} \textbf{106} (2014), 134--162.
+\printdoi{10.1016/j.jctb.2014.01.007}.
+
+\bibitem{B}
+T.~F. Bloom.
+\emph{Erd\H{o}s Problem \#573}.
+\url{https://www.erdosproblems.com/573}.
+
+\bibitem{ES}
+P. Erd\H{o}s and M. Simonovits.
+\doi{10.1007/BF02579234}{Compactness results in extremal graph theory}.
+\emph{Combinatorica} \textbf{2} (1982), 275--288.
+\printdoi{10.1007/BF02579234}.
+
+\bibitem{HHKK}
+W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer.
+\emph{A counterexample to the Erd\H{o}s triangle--four-cycle asymptotic}.
+Hexagon preprint (2026).
+\url{https://hexagonmath.org/2611.00749v1}.
+
+\bibitem{LLF}
+Z. Lv, M. Lu and C. Fang.
+\doi{10.37236/10958}{Density of balanced 3-partite graphs without
+3-cycles or 4-cycles}.
+\emph{Electron. J. Combin.} \textbf{29} (2022), no.~4, P4.44.
+\printdoi{10.37236/10958}.
+
+\bibitem{N}
+Z.~L. Nagy.
+\emph{Dense graphs of girth five}.
+Preprint (2026).
+\href{https://arxiv.org/abs/2612.27630v1}{arXiv:2612.27630v1}.
+
+\bibitem{P}
+J.~M. Pollard.
+\doi{10.1112/jlms/s2-8.3.460}{A generalisation of the theorem of Cauchy
+and Davenport}.
+\emph{J. London Math. Soc.} (2) \textbf{8} (1974), 460--462.
+\printdoi{10.1112/jlms/s2-8.3.460}.
+\end{thebibliography}
+\end{document}

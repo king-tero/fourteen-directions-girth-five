@@ -1,0 +1,270 @@
+[
+  {
+    "key": "family",
+    "declaration": "GirFive.family",
+    "statement": "Every m ≥ 1 yields a finite triangle-free graph with at most one common neighbour for each distinct pair, on 329q²/169 vertices with 27460q³/169² edges.",
+    "quote": "For every positive integer $m$, put $q=169^m$. There is a graph of\ngirth at least five with\n\\[\n n=\\frac{329}{169}q^2\\qquad\\text{and}\\qquad\n e=\\frac{27460}{169^2}q^3.\n\\]",
+    "dependencies": [
+      "counts",
+      "short_free"
+    ],
+    "assumptions": [
+      "m = h+1 and q = 169^m."
+    ],
+    "background": [
+      "HHKK",
+      "LLF"
+    ]
+  },
+  {
+    "key": "comparison",
+    "declaration": "GirFive.comparison",
+    "statement": "For each N and t there is such a graph of order n > N whose edge count e satisfies 6018307841 (t+1)² e² ≥ 6032412800 t² b² for every bipartite C₄-free graph of the same order with b edges.",
+    "quote": "Given positive\nintegers $N,t$, there is such a graph of order $n>N$ with\n\\[\n             e\\ \\ge\\ \\rho\\,\\frac{t}{t+1}\\,z(n,C_4).\n\\]",
+    "dependencies": [
+      "arbitrarily_large",
+      "bipartite_bound"
+    ],
+    "assumptions": [
+      "N and t are natural numbers. Both vertex types are finite."
+    ],
+    "background": [
+      "N"
+    ]
+  },
+  {
+    "key": "arbitrarily_large",
+    "declaration": "GirFive.arbitrarily_large",
+    "statement": "The graphs have arbitrarily large order n with 6018307841 · 8e² = 6032412800 n³.",
+    "quote": "Every graph in the theorem has edge ratio exactly $\\rho$.",
+    "dependencies": [
+      "family"
+    ],
+    "assumptions": [
+      "Any natural lower bound on the order."
+    ],
+    "background": []
+  },
+  {
+    "key": "improves",
+    "declaration": "GirFive.improves",
+    "statement": "The squared constant exceeds both Nagy's displayed squared constant and 1.001171².",
+    "quote": "The constant $\\rho$ exceeds both $1.001171$ and the lower bound\non the limit superior implied by Nagy's theorem.",
+    "dependencies": [],
+    "assumptions": [
+      "The two comparisons are exact integer inequalities."
+    ],
+    "background": [
+      "N"
+    ]
+  },
+  {
+    "key": "short_free",
+    "declaration": "GirFive.Pattern.shortFree",
+    "statement": "The symmetric closure of the oriented matching relation has no triangles and at most one common neighbour per distinct pair.",
+    "quote": "The graph contains neither a triangle nor a four-cycle.",
+    "dependencies": [],
+    "assumptions": [
+      "The root set and oriented leaf arcs satisfy the hypotheses of GirFive.Pattern over a field."
+    ],
+    "background": [
+      "HHKK"
+    ]
+  },
+  {
+    "key": "counts",
+    "declaration": "GirFive.Labels.counts",
+    "statement": "The labelled matching construction has 55601u² vertices and 4640740u³ edges.",
+    "quote": "There are $160q/169$ root columns and $q$ leaf columns.\nThey account for $329q^2/169$ vertices and $160q^3/169$ edges\nbetween roots and leaves.",
+    "dependencies": [
+      "encode_injective",
+      "card_code",
+      "card_roots"
+    ],
+    "assumptions": [
+      "A GirFive.Labels structure with finite underlying field of size 169u."
+    ],
+    "background": [
+      "HHKK"
+    ]
+  },
+  {
+    "key": "card_roots",
+    "declaration": "GirFive.Labels.card_roots",
+    "statement": "The surviving set of root columns has size 160q/169.",
+    "quote": "Use all leaf columns $x\\in F$ and the root columns\n\\[\n R=\\{a\\in F:T(a^{-1})\\notin D\\}.\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "The label map has uniform fibres of size q/169, as part of GirFive.Labels."
+    ],
+    "background": []
+  },
+  {
+    "key": "card_code",
+    "declaration": "GirFive.Labels.card_code",
+    "statement": "The oriented leaf pairs are indexed by 420(q/169)² codes.",
+    "quote": "Of the $36$ ordered pairs in $I^2$, exactly\nsix have sum greater than nine, with no wraparound modulo thirteen.\nEach of the other thirty gives $(q/169)^2$ pairs of columns and hence\n$q(q/169)^2$ edges in a given direction.",
+    "dependencies": [],
+    "assumptions": [
+      "A GirFive.Labels structure on a finite field of size q."
+    ],
+    "background": []
+  },
+  {
+    "key": "encode_injective",
+    "declaration": "GirFive.Labels.encode_injective",
+    "statement": "Two admissible codes that give the same ordered pair of leaf columns coincide.",
+    "quote": "Each leaf column with nonzero\nreciprocal label occurs exactly once.",
+    "dependencies": [],
+    "assumptions": [
+      "The label hypotheses include disjoint projective directions and equivariance."
+    ],
+    "background": []
+  },
+  {
+    "key": "bipartite_bound",
+    "declaration": "GirFive.bipartite_bound",
+    "statement": "A two-colourable graph on n vertices with b edges satisfies 8b² ≤ n³ + 8nb if each distinct pair has at most one common neighbour.",
+    "quote": "the pair count gives $8b^2\\le n^3+8nb$ for the number $b$ of\nedges of any bipartite $C_4$-free graph of order $n$.",
+    "dependencies": [],
+    "assumptions": [
+      "A finite two-colourable simple graph with the given common-neighbour bound."
+    ],
+    "background": [
+      "N"
+    ]
+  },
+  {
+    "key": "all_directions",
+    "declaration": "GirFive.all_directions",
+    "statement": "The squared edge ratio in the average formula is at most 6032412800/6018307841. Equality requires p = 13, r = 2 and d = 9.",
+    "quote": "In this family the largest edge ratio is $\\rho$.\nAttaining it requires $p=13$, $r=2$ and $d=9$.",
+    "dependencies": [
+      "optimal",
+      "family"
+    ],
+    "assumptions": [
+      "An odd prime p, r ≥ 2, (p^r−1)/(p−1) directions and a common D ⊆ Fp* with d elements. Each A,B ⊆ D has A disjoint from −B, and each count is at most the number of eligible ordered pairs.",
+      "The article derives the counting formula from the matchings. The Lean target bounds that formula."
+    ],
+    "background": []
+  },
+  {
+    "key": "optimal",
+    "declaration": "GirFive.optimal",
+    "statement": "The single-direction bound holds with equality possible only at p = 13, r = 2, d = 9, E = 30.",
+    "quote": "Since this increases with $\\overline E$, it suffices to bound the\nbest single direction.",
+    "dependencies": [
+      "saturate",
+      "sum_cap",
+      "symmetric_cap",
+      "skew_cap",
+      "small_bound",
+      "tail_bound"
+    ],
+    "assumptions": [
+      "An odd prime p, r ≥ 2 and A,B in the scope of the theorem. E is at most the eligible pair count."
+    ],
+    "background": []
+  },
+  {
+    "key": "pollard",
+    "declaration": "GirFive.pollard",
+    "statement": "Pollard's truncated sumset inequality holds over each prime field.",
+    "quote": "Pollard's theorem \\cite{P} gives\n\\begin{equation}\\label{eq:pollard}\n \\sum_{x\\in\\F_p}\\min(t,r_{U,V}(x))\n \\ge t\\min(p,|U|+|V|-t)\n\\end{equation}\nfor integers $1\\le t\\le\\min(|U|,|V|)$. At $t=0$ both sides vanish.",
+    "dependencies": [],
+    "assumptions": [
+      "p is prime and the truncation level is an integer from zero to the size of the smaller set."
+    ],
+    "background": [
+      "P"
+    ]
+  },
+  {
+    "key": "sum_cap",
+    "declaration": "GirFive.sum_cap",
+    "statement": "The number of missing sums, counted with multiplicity, is at least ⌊(2l−d)²/4⌋.",
+    "quote": "Suppose that $A,B$ satisfy \\eqref{eq:scope}, $A\\cup(-B)=D\\cup(-D)$\nand $a=|A|\\le |B|=b$.\nThe loss $ab-E$ is at least each of\n\\begin{align}\n L_1&=\\left\\lfloor\\frac{(2l-d)^2}{4}\\right\\rfloor,\\label{eq:first}\\\\",
+    "dependencies": [
+      "pollard"
+    ],
+    "assumptions": [
+      "Saturated A,B with a ≤ b and a+b = 2l. Pollard's inequality is supplied by GirFive.pollard."
+    ],
+    "background": [
+      "P"
+    ]
+  },
+  {
+    "key": "symmetric_cap",
+    "declaration": "GirFive.symmetric_cap",
+    "statement": "The loss is at least the second bound obtained by summing the symmetric translation deficit.",
+    "quote": "L_2&=\\frac{G_l(h-j)+G_l(j)}2-2jh.\\label{eq:second}",
+    "dependencies": [
+      "pollard"
+    ],
+    "assumptions": [
+      "Odd prime p, saturated A,B with a ≤ b, a+b = 2l and 2l+2j = p−1. Pollard's inequality is supplied by GirFive.pollard."
+    ],
+    "background": [
+      "P"
+    ]
+  },
+  {
+    "key": "skew_cap",
+    "declaration": "GirFive.skew_cap",
+    "statement": "The number of eligible pairs is at most d(d−1)/2 when d ≤ l+1.",
+    "quote": "If $d\\le l+1$, then also $E\\le\\binom d2$.",
+    "dependencies": [],
+    "assumptions": [
+      "An odd prime, saturated A,B with a ≤ b, a+b = 2l and d ≤ l+1."
+    ],
+    "background": []
+  },
+  {
+    "key": "saturate",
+    "declaration": "GirFive.saturate",
+    "statement": "One can saturate the two sides and order their sizes without decreasing the eligible pair count.",
+    "quote": "We may enlarge $A$ and $B$ until $A\\cup(-B)=D\\cup(-D)$. Indeed, an\nunused element of $D$ outside $A\\cup(-B)$ can be added to $A$, and\nan unused element of $-D$ can be added to $-B$. Neither operation\ndecreases $E$. Interchange $A,B$ if necessary so that $a=|A|\\le b=|B|$.",
+    "dependencies": [],
+    "assumptions": [
+      "The label sets are subsets of D ⊆ Fp* with A disjoint from −B."
+    ],
+    "background": []
+  },
+  {
+    "key": "small_bound",
+    "declaration": "GirFive.small_bound",
+    "statement": "For each admissible tuple with p^(r−1) < 80 the comparison with the cap is strict unless (p,r,d,j) = (13,2,9,0).",
+    "quote": "Cross multiplication for all\n$5\\,621$ tuples gives equality only at $(p,r,d,j)=(13,2,9,0)$,\nwhere $C=30$.",
+    "dependencies": [
+      "small_checks"
+    ],
+    "assumptions": [
+      "Odd prime p, r ≥ 2 and the finite ranges in the proof of Theorem 3."
+    ],
+    "background": []
+  },
+  {
+    "key": "small_checks",
+    "declaration": "GirFive.small_checks",
+    "statement": "The Boolean comparison holds for every listed pair (p,r), over the associated ranges of d and j.",
+    "quote": "The full range of the finite\ncomparison is\n\\[\n \\begin{gathered}\n  p=3,5,\\ldots,79\\text{ prime},\\quad r\\ge2,\\quad p^{r-1}<80,\\\\\n  0\\le d\\le p-1,\\quad\n  \\max(0,(p-1)/2-d)\\le j\\le \\lfloor(p-1-d)/2\\rfloor .\n \\end{gathered}\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "The list smallPairs and predicate smallCheck defined in Lean."
+    ],
+    "background": []
+  },
+  {
+    "key": "tail_bound",
+    "declaration": "GirFive.tail_bound",
+    "statement": "The squared edge comparison is strict in the entire range Q ≥ 80p.",
+    "quote": "If $Q\\ge80p$, the last\nfraction is at most $1/954$. For $p=3$ substitute $k=2$ and\n$Q\\ge240$. For $p\\ge5$ the numerator is at most $5k/64$, while\nthe denominator exceeds $(80-3/4)k$. In particular $R<\\rho$.",
+    "dependencies": [],
+    "assumptions": [
+      "p ≥ 3, d and 2l at most p−1, Q ≥ 80p and E + ⌊max(0,2l−d)²/4⌋ ≤ l²."
+    ],
+    "background": []
+  }
+]

@@ -1,0 +1,82 @@
+import Affine
+
+set_option autoImplicit false
+set_option warningAsError true
+
+set_option pp.funBinderTypes true
+
+#print GirFive.gcap
+#print GirFive.cap
+#print GirFive.Within
+#print GirFive.Full
+#print GirFive.Labels.Allowed
+#print GirFive.Labels.valK
+#print GirFive.Labels.roots
+#print GirFive.Labels.fibre
+#print GirFive.Labels.Code
+#print GirFive.Labels.encode
+#print GirFive.Labels.arcs
+#print GirFive.Labels.pattern
+#print GirFive.BaseField
+#print GirFive.baseCoordinates
+#print GirFive.directionIndex
+#print GirFive.directionVec
+#print GirFive.direction
+#print GirFive.LabelExtension
+#print GirFive.extensionCoordinates
+#print GirFive.labelLinear
+#print GirFive.labelFiberEquiv
+#print GirFive.fieldLabels
+#print GirFive.Labels
+#print GirFive.Pattern
+#print GirFive.Pattern.Vertex
+#print GirFive.Pattern.Step
+#print GirFive.Pattern.graph
+#print GirFive.ShortFree
+#print GirFive.smallPairs
+#print GirFive.smallCheck
+#print GirFive.StrictWithin
+#print GirFive.reps
+#print GirFive.joint
+#print GirFive.PollardAt
+
+#check GirFive.all_directions
+#check GirFive.bipartite_bound
+#check GirFive.Labels.card_roots
+#check GirFive.Labels.card_code
+#check GirFive.comparison
+#check GirFive.Labels.encode_injective
+#check GirFive.Pattern.card_vertex
+#check GirFive.Pattern.card_edges
+#check GirFive.directionVec_ne
+#check GirFive.directionVec_disjoint
+#check GirFive.direction_ne
+#check GirFive.direction_disjoint
+#check GirFive.Labels.counts
+#check GirFive.family
+#check GirFive.arbitrarily_large
+#check GirFive.improves
+#check GirFive.baseField_card
+#check GirFive.labelExtension_card
+#check GirFive.labels_exist
+#check GirFive.Pattern.shortFree
+#check GirFive.sum_cap
+#check GirFive.skew_cap
+#check GirFive.StrictWithin.mono
+#check GirFive.optimal
+#check GirFive.Pattern.step_asymm
+#check GirFive.pollard
+#check GirFive.reps_pairs
+#check GirFive.reps_total
+#check GirFive.joint_pairs
+#check GirFive.reps_comm
+#check GirFive.saturate
+#check GirFive.Full.parameters
+#check GirFive.small_bound
+#check GirFive.small_checks
+#check GirFive.small_parameter_bounds
+#check GirFive.small_pair_mem
+#check GirFive.smallCheck_sound
+#check GirFive.StrictWithin.le
+#check GirFive.symmetric_cap
+#check GirFive.tail_bound

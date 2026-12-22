@@ -1,0 +1,5 @@
+con-leche: stats: phases: parse 1.5s (index 0.0s), check 15.6s
+con-leche: stats: check pool: 15.600s wall, 64 workers, 33622 records, busy 947.369s (94.8%); tail 0.903s after the last start, 64 busy then, 11.381s worker-time in it (19.6%)
+con-leche: stats: slowest checks: 13.599s theorem _private.Affine.SmallChecks.0.GirFive.small_79_2 (#11355); 13.551s theorem _private.Affine.SmallChecks.0.GirFive.small_73_2 (#11354); 13.515s theorem _private.Affine.SmallChecks.0.GirFive.small_71_2 (#11353); 13.386s theorem _private.Affine.SmallChecks.0.GirFive.small_67_2 (#11352); 13.164s theorem _private.Affine.SmallChecks.0.GirFive.small_61_2 (#11351)
+con-leche: stats: peak RSS 0.79 GiB
+con-leche: accepted 33622 declarations (--verified)
