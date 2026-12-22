@@ -1,6 +1,11 @@
 # Fourteen directions for graphs of girth at least five
 
-**[Bernardo Quintero](https://orcid.org/0009-0001-4667-150X)** · [Article](directions.pdf) · [Source](directions.tex) · [Verification guide](validation/README.md)
+[![Verify the article package](https://github.com/king-tero/fourteen-directions-girth-five/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/fourteen-directions-girth-five/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25542343.svg)](https://doi.org/10.5281/zenodo.25542343)
+
+**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25542343`](https://doi.org/10.5281/zenodo.25542343) · **certXiv:** [certxiv:2612.00170](https://certxiv.org/abs/certxiv:2612.00170)
+
+[Article](directions.pdf) · [Source](directions.tex) · [Verification guide](validation/README.md)
 
 How many edges can a graph have if it has no triangle and no four-cycle? Write $f(n)$ for this maximum on $n$ vertices and $z(n,C_4)$ for the corresponding bipartite maximum.
 
